@@ -25,6 +25,18 @@ class Merkle3:
         self._dirty: dict[int, set[int]] = {}
         self._root_hash: bytes | None = None
 
+    def __repr__(self) -> str:
+        """Return a string representation of the Merkle trie."""
+
+        res = ""
+        for level1, level2_dict in self.trie.items():
+            res += f"level-1 index {level1} (0x{level1:02X})\n"
+            for level2, leaves in level2_dict.items():
+                res += f"  level-2 index {level2} (0x{level2:02X})\n"
+                for i, leaf in enumerate(leaves):
+                    res += f"    leaf {i:03}: {leaf.hex()}\n"
+        return res
+
     def _mark_dirty(self, index1: int, index2: int) -> None:
         """Mark the specified indices as dirty, indicating that their hashes need to be recomputed."""
         self._dirty.setdefault(index1, set()).add(index2)
